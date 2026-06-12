@@ -1,0 +1,164 @@
+{
+  "profile": {
+    "title": "我的 AI 作品集",
+    "subtitle": "用 AI 创建的小产品 · 持续更新中",
+    "intro": "这里收录了我借助 AI 工具从 0 到 1 做出来的小产品，涵盖知识库、工具、社区、可视化等方向。点击卡片即可体验。"
+  },
+  "categories": [
+    { "id": "all", "name": "全部" },
+    { "id": "kb", "name": "知识库 / 专题" },
+    { "id": "tool", "name": "工具 / 效率" },
+    { "id": "community", "name": "社区 / 求职" },
+    { "id": "finance", "name": "金融 / 理财" },
+    { "id": "fun", "name": "趣味 / 实验" }
+  ],
+  "products": [
+    {
+      "name": "张雪峰知识库",
+      "desc": "汇总张雪峰的志愿填报、专业选择观点，结构化呈现，方便检索查阅。",
+      "category": "kb",
+      "url": "https://zhangxuefeng-kb.pages.dev/",
+      "tags": ["知识库", "教育"]
+    },
+    {
+      "name": "大学生求职社区",
+      "desc": "面向大学生的求职信息聚合与交流社区，整合岗位与经验内容。",
+      "category": "community",
+      "url": "https://jobhub-35d.pages.dev/",
+      "tags": ["求职", "社区"]
+    },
+    {
+      "name": "大神人物专题网站",
+      "desc": "为各领域大神生成图文并茂的人物专题页，含生平、思想、语录与延伸阅读。",
+      "category": "kb",
+      "url": "https://diyiwuyan.github.io/person-wiki/output/%E5%9F%83%E9%9A%86_%E9%A9%AC%E6%96%AF%E5%85%8B.html",
+      "tags": ["人物", "专题"]
+    },
+    {
+      "name": "人生方法论",
+      "desc": "整理与提炼实用的人生方法论框架，帮助理清决策与成长思路。",
+      "category": "kb",
+      "url": "https://diyiwuyan.github.io/life-methodology/",
+      "tags": ["方法论", "成长"]
+    },
+    {
+      "name": "周公解书",
+      "desc": "以读书拆解为核心的内容站点，把好书的精华讲清楚。",
+      "category": "kb",
+      "url": "https://diyiwuyan.github.io/zhou-gong-reads/",
+      "tags": ["读书", "知识库"]
+    },
+    {
+      "name": "中国脱口秀知识库",
+      "desc": "梳理中国脱口秀的演员、节目、名场面与发展脉络。",
+      "category": "kb",
+      "url": "https://diyiwuyan.github.io/standup-wiki/",
+      "tags": ["脱口秀", "知识库"]
+    },
+    {
+      "name": "Dankoe 知识库",
+      "desc": "整理 Dan Koe 的创作者经济与个人成长方法论。",
+      "category": "kb",
+      "url": "https://diyiwuyan.github.io/dankoe-kb/index.html",
+      "tags": ["知识库", "创作者"]
+    },
+    {
+      "name": "SBTI 测试小程序",
+      "desc": "一款性格测试类小程序，扫码即可体验。",
+      "category": "fun",
+      "url": "",
+      "tags": ["测试", "小程序"]
+    },
+    {
+      "name": "Lex Fridman 博客双语网站",
+      "desc": "Lex Fridman 内容的双语知识图谱网站，便于中英对照学习。",
+      "category": "kb",
+      "url": "https://diyiwuyan.github.io/lex-fridman-knowledge-graph/index.html",
+      "tags": ["双语", "知识图谱"]
+    },
+    {
+      "name": "基金开放额度监控订阅",
+      "desc": "监控 QDII 基金开放额度变化并支持订阅提醒，把握申购时机。",
+      "category": "finance",
+      "url": "https://diyiwuyan.github.io/qdii-monitor-page/",
+      "tags": ["基金", "监控"]
+    },
+    {
+      "name": "北京户外活动聚合",
+      "desc": "聚合北京地区的户外活动信息，一站式查看周末去处。",
+      "category": "tool",
+      "url": "https://diyiwuyan.github.io/outdoor-beijing/",
+      "tags": ["户外", "聚合"]
+    },
+    {
+      "name": "image2 生图提示词合集",
+      "desc": "整理 GPT Image 2 的高质量生图提示词，按场景分类便于取用。",
+      "category": "tool",
+      "url": "",
+      "tags": ["提示词", "生图"]
+    },
+    {
+      "name": "AI 简历助手",
+      "desc": "用 AI 辅助生成与优化简历，快速产出适配岗位的简历内容。",
+      "category": "community",
+      "url": "https://ai-resume-9wy.pages.dev/",
+      "tags": ["简历", "求职", "AI"]
+    },
+    {
+      "name": "中小学 AI 智能学习平台",
+      "desc": "面向中小学生的 AI 学习平台原型，提供智能化学习辅助。",
+      "category": "tool",
+      "url": "https://xuexiaozhi-prototype.pages.dev/",
+      "tags": ["教育", "AI"]
+    },
+    {
+      "name": "LOF 基金套利网站",
+      "desc": "展示 LOF 基金的折溢价套利机会，辅助理财决策。",
+      "category": "finance",
+      "url": "https://diyiwuyan.github.io/fund-arbitrage-page/",
+      "tags": ["基金", "套利"]
+    },
+    {
+      "name": "应届生岗位信息 AI Job",
+      "desc": "聚合应届生岗位信息，用 AI 帮助筛选匹配机会。",
+      "category": "community",
+      "url": "https://jobhot.abcdabcd.cc/",
+      "tags": ["求职", "应届生"]
+    },
+    {
+      "name": "我的 AI 是赌神",
+      "desc": "一个趣味性的 AI 扑克/博弈实验性产品。",
+      "category": "fun",
+      "url": "https://aipoker.mynocode.host/#/",
+      "tags": ["趣味", "实验"]
+    },
+    {
+      "name": "HTML 格式 PPT 和卡片图生成",
+      "desc": "用 AI 生成网页版 PPT 与社交卡片图，适合分享与发布。",
+      "category": "tool",
+      "url": "",
+      "tags": ["PPT", "卡片图"]
+    },
+    {
+      "name": "求职小红书卡片生成器",
+      "desc": "一键生成求职主题的小红书图文卡片。",
+      "category": "tool",
+      "url": "",
+      "tags": ["小红书", "求职"]
+    },
+    {
+      "name": "一句话生成视频",
+      "desc": "输入一句话即可生成短视频，降低视频创作门槛。",
+      "category": "tool",
+      "url": "",
+      "tags": ["视频", "生成"]
+    },
+    {
+      "name": "求职简历自动投递系统",
+      "desc": "自动化批量投递简历，提升求职效率。",
+      "category": "community",
+      "url": "",
+      "tags": ["求职", "自动化"]
+    }
+  ]
+}

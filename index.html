@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>我的 AI 作品集</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --card: #1a1d24;
+    --card-hover: #222631;
+    --text: #e8eaed;
+    --muted: #9aa0aa;
+    --accent: #6ea8fe;
+    --border: #2a2e38;
+    --tag-bg: #262b36;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header {
+    padding: 72px 0 40px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+  header h1 {
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+  }
+  header .subtitle { color: var(--accent); font-size: 16px; margin-bottom: 16px; }
+  header .intro {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 36px;
+  }
+  .filter-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .filter-btn:hover { color: var(--text); border-color: var(--accent); }
+  .filter-btn.active {
+    background: var(--accent);
+    color: #0f1115;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    padding-bottom: 80px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.18s, background 0.18s, border-color 0.18s;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+  }
+  .card.clickable:hover {
+    transform: translateY(-4px);
+    background: var(--card-hover);
+    border-color: var(--accent);
+  }
+  .card h3 { font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+  .card .desc { color: var(--muted); font-size: 14px; flex: 1; margin-bottom: 16px; }
+  .card .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .card .tag {
+    background: var(--tag-bg);
+    color: var(--muted);
+    font-size: 12px;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .card .arrow {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    color: var(--accent);
+    font-size: 16px;
+    opacity: 0;
+    transition: opacity 0.18s;
+  }
+  .card.clickable:hover .arrow { opacity: 1; }
+  .card .no-link {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: auto;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 32px 0 48px;
+    border-top: 1px solid var(--border);
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    header { padding: 48px 0 32px; }
+    header h1 { font-size: 30px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1 id="title">我的 AI 作品集</h1>
+      <div class="subtitle" id="subtitle"></div>
+      <p class="intro" id="intro"></p>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <span id="count"></span> · 用 AI 持续创造 ·
+      <a href="https://github.com/diyiwuyan" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+
+<script>
+  let DATA = null;
+  let currentCat = "all";
+
+  async function load() {
+    const res = await fetch("products.json?t=" + Date.now());
+    DATA = await res.json();
+    document.title = DATA.profile.title;
+    document.getElementById("title").textContent = DATA.profile.title;
+    document.getElementById("subtitle").textContent = DATA.profile.subtitle;
+    document.getElementById("intro").textContent = DATA.profile.intro;
+    renderFilters();
+    render();
+  }
+
+  function renderFilters() {
+    const box = document.getElementById("filters");
+    box.innerHTML = "";
+    DATA.categories.forEach(function (c) {
+      const btn = document.createElement("button");
+      btn.className = "filter-btn" + (c.id === currentCat ? " active" : "");
+      btn.textContent = c.name;
+      btn.onclick = function () {
+        currentCat = c.id;
+        renderFilters();
+        render();
+      };
+      box.appendChild(btn);
+    });
+  }
+
+  function render() {
+    const grid = document.getElementById("grid");
+    grid.innerHTML = "";
+    const list = DATA.products.filter(function (p) {
+      return currentCat === "all" || p.category === currentCat;
+    });
+    list.forEach(function (p) {
+      const hasLink = p.url && p.url.length > 0;
+      const el = document.createElement(hasLink ? "a" : "div");
+      el.className = "card" + (hasLink ? " clickable" : "");
+      if (hasLink) {
+        el.href = p.url;
+        el.target = "_blank";
+        el.rel = "noopener";
+      }
+      const tags = (p.tags || [])
+        .map(function (t) { return '<span class="tag">' + t + "</span>"; })
+        .join("");
+      el.innerHTML =
+        (hasLink ? '<span class="arrow">↗</span>' : "") +
+        "<h3>" + p.name + "</h3>" +
+        '<p class="desc">' + p.desc + "</p>" +
+        '<div class="tags">' + tags + "</div>" +
+        (hasLink ? "" : '<div class="no-link">扫码 / 私域体验</div>');
+      grid.appendChild(el);
+    });
+    document.getElementById("count").textContent = "共 " + DATA.products.length + " 个作品";
+  }
+
+  load();
+</script>
+</body>
+</html>
